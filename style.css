@@ -1,0 +1,454 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 0%, #702c38 0%, transparent 55%),
+        linear-gradient(135deg, #21070c, #4b111c 50%, #20070c);
+    color: #f2dfc2;
+    font-family: 'Cormorant Garamond', serif;
+    padding: 25px 15px;
+}
+
+.page-wrapper {
+    width: 100%;
+    max-width: 850px;
+    min-height: 90vh;
+    margin: auto;
+    padding: 25px;
+    border: 1px solid rgba(214, 179, 120, 0.4);
+    position: relative;
+    background:
+        linear-gradient(rgba(46, 8, 16, 0.30), rgba(32, 5, 11, 0.45));
+    box-shadow: 0 20px 70px rgba(0,0,0,0.3);
+}
+
+.page-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(214, 179, 120, 0.2);
+    pointer-events: none;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid rgba(214,179,120,0.35);
+    padding: 12px 5px 20px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #d9b77c;
+    font-family: Arial, sans-serif;
+}
+
+.logo {
+    font-weight: bold;
+}
+
+.year-label {
+    text-align: right;
+}
+
+.page {
+    display: none;
+    text-align: center;
+    padding: 65px 20px 55px;
+    animation: fadeIn 0.8s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+.eyebrow {
+    color: #d5b477;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    color: #f0d8ad;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 7vw, 68px);
+    font-weight: 500;
+    line-height: 1.18;
+    margin-bottom: 22px;
+}
+
+h1 i {
+    color: #d5ae7d;
+    font-weight: 500;
+}
+
+h2 {
+    color: #e3c28f;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-top: 25px;
+}
+
+.description {
+    max-width: 480px;
+    margin: 0 auto;
+    font-size: 19px;
+    line-height: 1.7;
+    color: #e3cdb8;
+}
+
+.ornament {
+    color: #d5b477;
+    letter-spacing: 8px;
+    margin-bottom: 30px;
+}
+
+.heart, .final-heart {
+    font-size: 90px;
+    color: #e4c18a;
+    margin: 25px 0;
+    animation: heartbeat 1.8s infinite;
+}
+
+button {
+    background: linear-gradient(135deg, #e2c28e, #b68a54);
+    color: #38111a;
+    border: 1px solid #e7c994;
+    padding: 15px 30px;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #f5dfb5;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 25px rgba(220,180,120,0.2);
+}
+
+.bottom-note {
+    margin-top: 40px;
+    color: #b9946e;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* CALENDAR */
+
+.calendar {
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 25px;
+    background: #f1e4cc;
+    color: #4a1b22;
+    border: 5px double #b18a54;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+.calendar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    margin-bottom: 20px;
+    color: #692c36;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 7px;
+    margin-bottom: 8px;
+}
+
+.calendar-grid span {
+    padding: 8px 0;
+    font-size: 14px;
+}
+
+.calendar-days span {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    color: #9b6b56;
+    font-weight: bold;
+}
+
+.calendar-grid .special-date {
+    background: #762d3b;
+    color: #f5dfb5;
+    border-radius: 50%;
+}
+
+/* LETTER */
+
+.paper {
+    max-width: 570px;
+    margin: 30px auto;
+    padding: 35px;
+    text-align: left;
+    color: #56362c;
+    background:
+        linear-gradient(135deg, #f6ecd7, #e9d7b7);
+    border: 6px double #ae8955;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.paper p {
+    font-size: 19px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+    color: #56362c;
+}
+
+.paper-sign {
+    text-align: right;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #803a43 !important;
+    margin-top: 25px;
+}
+
+.letter {
+    background: linear-gradient(135deg, #f6ecd7, #e9d7b7);
+}
+
+/* GALLERY */
+
+.gallery {
+    max-width: 560px;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.photo-frame {
+    background: #f1e4cc;
+    padding: 10px 10px 16px;
+    border: 2px solid #c6a36e;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    transform: rotate(-1deg);
+}
+
+.photo-frame:nth-child(even) {
+    transform: rotate(1deg);
+}
+
+.photo-placeholder {
+    height: 145px;
+    background: linear-gradient(145deg, #6e2937, #351019);
+    color: #d9b77c;
+    display: grid;
+    place-items: center;
+    font-size: 55px;
+    border: 1px solid #b58b57;
+}
+
+.photo-frame span {
+    display: block;
+    color: #65313a;
+    font-family: Arial, sans-serif;
+    font-size: 8px;
+    letter-spacing: 1px;
+    margin-top: 12px;
+}
+
+.gallery-note {
+    color: #c9a77e;
+    font-style: italic;
+    font-size: 15px;
+}
+
+/* REMINDER */
+
+.reminder-card {
+    max-width: 520px;
+    margin: 30px auto;
+    padding: 30px;
+    background: rgba(255, 239, 211, 0.06);
+    border: 1px solid rgba(213,180,119,0.6);
+}
+
+.reminder-icon {
+    font-size: 30px;
+    color: #d9b77c;
+    margin-bottom: 20px;
+}
+
+.reminder-card p {
+    font-size: 20px;
+    line-height: 1.6;
+    color: #f1dfc6;
+}
+
+.line {
+    height: 1px;
+    background: rgba(213,180,119,0.3);
+    width: 65%;
+    margin: 15px auto;
+}
+
+.final-sign {
+    margin-top: 25px;
+    font-style: italic;
+    font-size: 20px;
+    color: #d5b477;
+}
+
+footer {
+    text-align: center;
+    border-top: 1px solid rgba(214,179,120,0.3);
+    padding: 20px 5px 5px;
+    color: #b9946e;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+footer span {
+    color: #e0bd82;
+    margin: 0 7px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+@media (max-width: 550px) {
+    .page-wrapper {
+        padding: 15px;
+    }
+
+    .page {
+        padding: 45px 8px;
+    }
+
+    header {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .paper {
+        padding: 22px;
+    }
+
+    .gallery {
+        gap: 12px;
+    }
+
+    .photo-placeholder {
+        height: 110px;
+    }
+}
+.radio-player {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    width: 270px;
+    padding: 15px;
+    background: #3b1019;
+    border: 1px solid #d9b77c;
+    box-shadow: 0 8px 30px #0008;
+    z-index: 99;
+}
+
+.radio-heading {
+    display: flex;
+    justify-content: space-between;
+    color: #e2c28e;
+    font: 9px Arial;
+    letter-spacing: 2px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #80513f;
+}
+
+.on-air {
+    color: #d9b77c;
+}
+
+.radio-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+}
+
+.album-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    background: #6a2936;
+    border: 1px solid #d9b77c;
+    color: #e8c58d;
+    font-size: 25px;
+}
+
+.song-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: #f1dfc6;
+    font-family: Arial;
+    font-size: 12px;
+}
+
+.song-info small {
+    color: #c9a77e;
+    font-size: 10px;
+}
+
+.equalizer {
+    margin-left: auto;
+    color: #e8c58d;
+    font-size: 22px;
+}
+
+.radio-button {
+    width: 100%;
+    margin: 0;
+    padding: 11px;
+    border-radius: 2px;
+}
+
+#radioFrame {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+} .photo-frame img {
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    display: block;
+    border: 1px solid #c6a36e;
+}
